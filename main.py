@@ -1,36 +1,53 @@
-from src.models import Student
+from src.menu import (
+    display_menu,
+    get_choice
+)
+
+from src.student import (
+    add_student,
+    view_students
+)
+
+
+def process_choice(choice, students):
+
+    if choice == "1":
+
+        add_student(students)
+
+    elif choice == "2":
+
+        view_students(students)
+
+    elif choice == "3":
+
+        print("\nThank you for using Student Management System.")
+
+        return False
+
+    else:
+
+        print("\nInvalid choice.")
+
+    return True
 
 
 def main():
 
-    student1 = Student(
-        "S001",
-        "Teenu Anand",
-        24,
-        "Artificial Intelligence"
-    )
-    student2 = Student(
-    "S002",
-    "Anand kodi",
-    22,
-    "Computer Science"
-    )
-    student3 = Student(
-    "S003",
-    "Kodi",
-    23,
-    "Computer Science"
-    )
+    students = []
 
-    print("\nStudent Details\n")
+    running = True
 
-    print(f"{'ID':<8}{'Name':<20}{'Age':<8}Course")
+    while running:
 
-    print("-" * 60)
+        display_menu()
 
-    student1.display()
-    student2.display()
-    student3.display()
+        choice = get_choice()
+
+        running = process_choice(
+            choice,
+            students
+        )
 
 
 if __name__ == "__main__":

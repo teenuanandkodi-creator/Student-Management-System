@@ -13,8 +13,8 @@ class Student:
     def display(self):
 
         print(
-            f"{self.student_id:<8}"
-            f"{self.name:<20}"
-            f"{self.age:<8}"
+            f"{self.student_id:<10}"
+            f"{self.name:<25}"
+            f"{self.age:<10}"
             f"{self.course}"
         )
