@@ -1,6 +1,6 @@
 class Student:
     """
-    Represents a student.
+    Represents one student.
     """
 
     def __init__(self, student_id, name, age, course):
@@ -17,4 +17,23 @@ class Student:
             f"{self.name:<25}"
             f"{self.age:<10}"
             f"{self.course}"
+        )
+
+    def to_dict(self):
+
+        return {
+            "student_id": self.student_id,
+            "name": self.name,
+            "age": self.age,
+            "course": self.course
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+
+        return cls(
+            data["student_id"],
+            data["name"],
+            data["age"],
+            data["course"]
         )

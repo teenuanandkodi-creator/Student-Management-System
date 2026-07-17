@@ -2,12 +2,14 @@ from src.menu import (
     display_menu,
     get_choice
 )
-
+from src.storage import load_students
 from src.student import (
     add_student,
-    view_students
+    view_students,
+    search_student,
+    update_student,
+    delete_student
 )
-
 
 def process_choice(choice, students):
 
@@ -21,6 +23,18 @@ def process_choice(choice, students):
 
     elif choice == "3":
 
+        search_student(students)
+
+    elif choice == "4":
+
+        update_student(students)
+
+    elif choice == "5":
+
+        delete_student(students)
+
+    elif choice == "6":
+
         print("\nThank you for using Student Management System.")
 
         return False
@@ -31,10 +45,9 @@ def process_choice(choice, students):
 
     return True
 
-
 def main():
 
-    students = []
+    students = load_students()
 
     running = True
 

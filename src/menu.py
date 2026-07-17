@@ -6,11 +6,13 @@ def display_menu():
 
     print("1. Add Student")
     print("2. View Students")
-    print("3. Exit")
+    print("3. Search Student")
+    print("4. Update Student")
+    print("5. Delete Student")
+    print("6. Exit")
 
     print("=" * 50)
 
 
 def get_choice():
-
-    return input("Enter your choice (1-3): ")
+    return input("Enter your choice (1-6): ")

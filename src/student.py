@@ -1,28 +1,30 @@
 from src.models import Student
-
+from src.storage import save_students
 
 def add_student(students):
 
     print("\nADD NEW STUDENT")
 
-    student_id = input("Student ID : ")
-    name = input("Student Name : ")
+    student_id = input("Student ID : ").strip()
+
+    for student in students:
+        if student.student_id == student_id:
+            print("\nStudent ID already exists.")
+            return
+
+    name = input("Student Name : ").strip()
 
     while True:
-
         try:
             age = int(input("Age : "))
-
             if age <= 0:
                 print("Age must be greater than zero.")
                 continue
-
             break
-
         except ValueError:
             print("Please enter a valid age.")
 
-    course = input("Course : ")
+    course = input("Course : ").strip()
 
     student = Student(
         student_id,
@@ -32,7 +34,7 @@ def add_student(students):
     )
 
     students.append(student)
-
+    save_students(students)
     print("\nStudent added successfully!")
 
 def view_students(students):
@@ -49,3 +51,79 @@ def view_students(students):
         student.display()
 
     print("=" * 70)
+
+def search_student(students):
+
+    student_id = input("\nEnter Student ID : ").strip()
+
+    for student in students:
+
+        if student.student_id == student_id:
+
+            print("\nStudent Found\n")
+
+            print(f"ID      : {student.student_id}")
+            print(f"Name    : {student.name}")
+            print(f"Age     : {student.age}")
+            print(f"Course  : {student.course}")
+
+            return
+
+    print("\nStudent not found.")
+
+def update_student(students):
+
+    student_id = input("\nEnter Student ID to update : ").strip()
+
+    for student in students:
+
+        if student.student_id == student_id:
+
+            print("\nLeave blank to keep existing value.\n")
+
+            new_name = input(f"Name ({student.name}) : ").strip()
+
+            if new_name:
+                student.name = new_name
+
+            new_age = input(f"Age ({student.age}) : ").strip()
+
+            if new_age:
+
+                try:
+                    age = int(new_age)
+
+                    if age > 0:
+                        student.age = age
+                    else:
+                        print("Invalid age. Keeping existing age.")
+
+                except ValueError:
+                    print("Invalid age. Keeping existing age.")
+
+            new_course = input(f"Course ({student.course}) : ").strip()
+
+            if new_course:
+                student.course = new_course
+            save_students(students)
+            print("\nStudent updated successfully.")
+
+            return
+
+    print("\nStudent not found.")
+
+def delete_student(students):
+
+    student_id = input("\nEnter Student ID to delete : ").strip()
+
+    for student in students:
+
+        if student.student_id == student_id:
+
+            students.remove(student)
+            save_students(students)
+            print("\nStudent deleted successfully.")
+
+            return
+
+    print("\nStudent not found.")
