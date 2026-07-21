@@ -2,6 +2,11 @@ from src.menu import (
     display_menu,
     get_choice
 )
+from src.export_import import (
+    export_students,
+    import_students,
+    create_backup
+)
 from src.storage import load_students
 from src.student import (
     add_student,
@@ -34,6 +39,19 @@ def process_choice(choice, students):
         delete_student(students)
 
     elif choice == "6":
+
+        export_students(students)
+
+    elif choice == "7":
+
+        students.clear()
+        students.extend(import_students())
+
+    elif choice == "8":
+
+        create_backup()
+
+    elif choice == "9":
 
         print("\nThank you for using Student Management System.")
 

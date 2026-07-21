@@ -1,0 +1,14 @@
+[
+    {
+        "student_id": "S001",
+        "name": "Teenu",
+        "age": 24,
+        "course": "AI"
+    },
+    {
+        "student_id": "S002",
+        "name": "Anand",
+        "age": 24,
+        "course": "MSc"
+    }
+]
