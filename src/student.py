@@ -1,5 +1,6 @@
 from src.models import Student
 from src.storage import save_students
+from src.database import insert_student
 
 def add_student(students):
 
@@ -34,6 +35,7 @@ def add_student(students):
     )
 
     students.append(student)
+    insert_student(student)
     save_students(students)
     print("\nStudent added successfully!")
 

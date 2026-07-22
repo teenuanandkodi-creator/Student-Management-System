@@ -2,6 +2,10 @@ from src.menu import (
     display_menu,
     get_choice
 )
+from src.database import (
+    create_table,
+    load_students_database
+)
 from src.export_import import (
     export_students,
     import_students,
@@ -76,6 +80,14 @@ def process_choice(choice, students):
             sort_by_age(students)
 
     elif choice == "13":
+        
+                students.clear()
+                students.extend(
+                     load_students_database()
+                )
+                print("\n Students loaded from the database")
+
+    elif choice == "14":
 
         print("\nThank you for using Student Management System.")
 
@@ -89,6 +101,7 @@ def process_choice(choice, students):
 
 def main():
 
+    create_table()
     students = load_students()
 
     running = True

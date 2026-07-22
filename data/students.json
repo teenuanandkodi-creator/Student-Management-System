@@ -28,5 +28,11 @@
         "name": "Doe",
         "age": 23,
         "course": "CHem"
+    },
+    {
+        "student_id": "S01",
+        "name": "Kodi",
+        "age": 25,
+        "course": "MSc AI"
     }
 ]
