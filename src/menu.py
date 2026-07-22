@@ -12,11 +12,15 @@ def display_menu():
     print("6. Export CSV")
     print("7. Import CSV")
     print("8. Backup Data")
-    print("9. Exit")
+    print("9. Student Statistics")
+    print("10. Course Report")
+    print("11. Sort by Name")
+    print("12. Sort by Age")
+    print("13. Exit")
 
     print("=" * 55)
 
 
 def get_choice():
 
-    return input("Enter your choice (1-9): ")
+    return input("Enter your choice (1-13): ")

@@ -7,6 +7,14 @@ from src.export_import import (
     import_students,
     create_backup
 )
+from src.report import(
+    show_statistics,
+    course_report
+)
+from src.sort import(
+    sort_by_age,
+    sort_by_name
+)
 from src.storage import load_students
 from src.student import (
     add_student,
@@ -52,6 +60,22 @@ def process_choice(choice, students):
         create_backup()
 
     elif choice == "9":
+    
+            show_statistics(students)
+
+    elif choice == "10":
+    
+            course_report(students)
+
+    elif choice == "11":
+    
+            sort_by_name(students)
+
+    elif choice == "12":
+    
+            sort_by_age(students)
+
+    elif choice == "13":
 
         print("\nThank you for using Student Management System.")
 

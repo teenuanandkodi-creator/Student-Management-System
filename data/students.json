@@ -10,5 +10,23 @@
         "name": "Anand",
         "age": 24,
         "course": "MSc"
+    },
+    {
+        "student_id": "S003",
+        "name": "John",
+        "age": 22,
+        "course": "AI"
+    },
+    {
+        "student_id": "S004",
+        "name": "smith",
+        "age": 22,
+        "course": "Bio"
+    },
+    {
+        "student_id": "S005",
+        "name": "Doe",
+        "age": 23,
+        "course": "CHem"
     }
 ]
