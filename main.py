@@ -4,7 +4,9 @@ from src.menu import (
 )
 from src.database import (
     create_table,
-    load_students_database
+    load_students_database,
+    search_student_database,
+    display_database_students
 )
 from src.export_import import (
     export_students,
@@ -89,10 +91,26 @@ def process_choice(choice, students):
 
     elif choice == "14":
 
-        print("\nThank you for using Student Management System.")
+                student_id = input("\nEnter Student ID: ")
+                student = search_student_database(student_id)
+                if student:
+                        print("\nStudent Found\n")
+                        print(f"ID      : {student.student_id}")
+                        print(f"Name    : {student.name}")
+                        print(f"Age     : {student.age}")
+                        print(f"Course  : {student.course}")
+                else:
+                        print("\nStudent Not Found\n")
 
-        return False
+    elif choice == "15":
+        
+                display_database_students()
 
+    elif choice == "16":
+    
+            print("\nThank you for using Student Management System.")
+    
+            return False
     else:
 
         print("\nInvalid choice.")

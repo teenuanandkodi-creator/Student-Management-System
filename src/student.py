@@ -1,6 +1,11 @@
 from src.models import Student
 from src.storage import save_students
 from src.database import insert_student
+from src.database import (
+    insert_student,
+    update_student_database,
+    delete_student_database
+)
 
 def add_student(students):
 
@@ -108,6 +113,7 @@ def update_student(students):
             if new_course:
                 student.course = new_course
             save_students(students)
+            update_student_database(student)
             print("\nStudent updated successfully.")
 
             return
@@ -124,6 +130,7 @@ def delete_student(students):
 
             students.remove(student)
             save_students(students)
+            delete_student_database(student_id)
             print("\nStudent deleted successfully.")
 
             return
