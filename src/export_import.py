@@ -4,6 +4,7 @@ import shutil
 from datetime import datetime
 
 from src.models import Student
+from src.logger import logger
 
 JSON_FILE = "data/students.json"
 CSV_FILE = "data/students.csv"
@@ -40,6 +41,11 @@ def export_students(students):
             )
 
     print("\nStudents exported successfully.")
+    logger.info(
+
+    "Students exported to CSV"
+
+)
 
 
 def import_students():
@@ -72,7 +78,11 @@ def import_students():
             )
 
         print("\nStudents imported successfully.")
+        logger.info(
 
+    "Students imported from CSV"
+
+)
         return students
 
     except FileNotFoundError:
@@ -96,3 +106,8 @@ def create_backup():
     )
 
     print("\nBackup created successfully.")
+    logger.info(
+
+    "Backup created"
+
+)

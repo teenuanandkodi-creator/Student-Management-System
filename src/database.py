@@ -1,3 +1,4 @@
+from src.logger import logger
 import sqlite3
 
 DATABASE = "data/students.db"
@@ -34,31 +35,52 @@ def create_table():
 
 def insert_student(student):
 
-    connection = connect_database()
+    try:
 
-    cursor = connection.cursor()
+        connection = connect_database()
 
-    cursor.execute("""
+        cursor = connection.cursor()
 
-        INSERT INTO students
+        cursor.execute(
 
-        VALUES (?,?,?,?)
+            """
 
-    """,(
+            INSERT INTO students
 
-        student.student_id,
+            VALUES (?,?,?,?)
 
-        student.name,
+            """,
 
-        student.age,
+            (
 
-        student.course
+                student.student_id,
 
-    ))
+                student.name,
 
-    connection.commit()
+                student.age,
 
-    connection.close()
+                student.course
+
+            )
+
+        )
+
+        connection.commit()
+
+        connection.close()
+
+        logger.info(
+
+            f"Inserted into Database : {student.student_id}"
+
+        )
+
+    except Exception as error:
+
+        logger.error(error)
+
+        print("\nDatabase Error.")
+
 
 from src.models import Student
 

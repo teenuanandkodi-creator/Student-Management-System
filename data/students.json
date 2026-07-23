@@ -34,5 +34,11 @@
         "name": "Teenu",
         "age": 25,
         "course": "MSc AI"
+    },
+    {
+        "student_id": "S010",
+        "name": "Jatin",
+        "age": 24,
+        "course": "MS"
     }
 ]

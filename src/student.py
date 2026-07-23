@@ -6,6 +6,7 @@ from src.database import (
     update_student_database,
     delete_student_database
 )
+from src.logger import logger
 
 def add_student(students):
 
@@ -40,6 +41,11 @@ def add_student(students):
     )
 
     students.append(student)
+    logger.info(
+
+    f"Student Added : {student.student_id}"
+
+)
     insert_student(student)
     save_students(students)
     print("\nStudent added successfully!")
@@ -114,6 +120,11 @@ def update_student(students):
                 student.course = new_course
             save_students(students)
             update_student_database(student)
+            logger.info(
+
+    f"Student Updated : {student.student_id}"
+
+)
             print("\nStudent updated successfully.")
 
             return
@@ -131,6 +142,11 @@ def delete_student(students):
             students.remove(student)
             save_students(students)
             delete_student_database(student_id)
+            logger.info(
+
+    f"Student Deleted : {student_id}"
+
+)
             print("\nStudent deleted successfully.")
 
             return
