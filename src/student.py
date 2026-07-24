@@ -19,7 +19,17 @@ def add_student(students):
             print("\nStudent ID already exists.")
             return
 
-    name = input("Student Name : ").strip()
+    while True:
+
+        name = input("Student Name : ").strip()
+
+        if len(name) < 2:
+
+            print("Name should contain at least 2 characters.")
+
+        else:
+
+         break
 
     while True:
         try:
@@ -31,7 +41,17 @@ def add_student(students):
         except ValueError:
             print("Please enter a valid age.")
 
-    course = input("Course : ").strip()
+    while True:
+
+        course = input("Course : ").strip()
+
+        if len(course) == 0:
+
+            print("Course cannot be empty.")
+
+        else:
+
+            break
 
     student = Student(
         student_id,
